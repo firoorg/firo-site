@@ -6,7 +6,6 @@ tags: [community, news]
 author: "Augustus Jong"
 img: "/blog/assets/anonkyc/banner.png"
 ---
-
 FIRO is now listed for trading on the AnonKYC exchange, and it's accepted at checkout on AnonMarket, AnonKYC's peer-to-peer marketplace for digital goods.
 
 ## FIRO on the AnonKYC Exchange
@@ -19,7 +18,7 @@ For the #FiroFam, this means another place to get FIRO without handing over iden
 
 Learn more about the exchange at [anonkyc.com](https://anonkyc.com/about-us).
 
-## FIRO at Checkout on AnonMarket
+## Using Firo on AnonMarket
 
 [screenshot]
 
