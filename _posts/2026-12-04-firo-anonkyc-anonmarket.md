@@ -12,9 +12,9 @@ FIRO is now listed for trading on the AnonKYC exchange, and it's accepted at che
 
 AnonKYC is a cryptocurrency exchange built around privacy. It lets users buy, sell, and swap digital assets without KYC verification, and its sign-up process is designed to take under 30 seconds. According to the exchange, it collects minimal user data, has no geographic restrictions, supports two-factor authentication, and publishes proof of reserves for supported assets.
 
-For the #FiroFam, this means another place to get FIRO without handing over identity documents. That lines up with what Firo stands for: financial privacy is a right, not a favor.
+This means another place to get FIRO without handing over identity documents. That lines up with what Firo stands for: financial privacy is a right.
 
-Learn more about the exchange at [anonkyc.com](https://anonkyc.com/about-us).
+[anonkyc.com](https://anonkyc.com/).
 
 ## Using Firo on AnonMarket
 
