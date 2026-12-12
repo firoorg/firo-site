@@ -6561,3 +6561,125 @@ footer .social-icons a img {
     position: relative;
     z-index: 1;
 }
+
+.pillar-acc-list {
+    max-width: 52rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+.pillar-acc {
+    background: #fff;
+    border: 1px solid rgba(155, 28, 46, .12);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.pillar-acc[open] {
+    border-color: rgba(155, 28, 46, .35);
+    box-shadow: 0 10px 28px rgba(155, 28, 46, .08);
+}
+/* closed row */
+.pillar-acc-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .85rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.pillar-acc-head::-webkit-details-marker { display: none; }
+.pillar-acc-head::marker { content: ""; }
+.pillar-acc-head:focus-visible { outline: 2px solid #9b1c2e; outline-offset: -2px; border-radius: 14px; }
+.pillar-acc-thumb {
+    flex: 0 0 5.5rem;
+    aspect-ratio: 16 / 10;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: #f4eeee;
+}
+.pillar-acc-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.pillar-acc-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pillar-acc-name { font-weight: 700; font-size: 1.1rem; line-height: 1.3; color: #3d3939; transition: color .2s ease; }
+.pillar-acc-tag { font-size: .92rem; line-height: 1.4; color: #83868c; }
+/* + / - icon */
+.pillar-acc-icon {
+    flex: 0 0 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #fff3f3;
+    position: relative;
+    transition: background-color .2s ease;
+}
+.pillar-acc-icon::before,
+.pillar-acc-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: .8rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #9b1c2e;
+    transform: translate(-50%, -50%);
+    transition: transform .25s ease, background-color .2s ease;
+}
+.pillar-acc-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.pillar-acc[open] .pillar-acc-icon { background: #9b1c2e; }
+.pillar-acc[open] .pillar-acc-icon::before,
+.pillar-acc[open] .pillar-acc-icon::after { background: #fff; }
+.pillar-acc[open] .pillar-acc-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+@media (hover: hover) {
+    .pillar-acc-head:hover .pillar-acc-name { color: #9b1c2e; }
+}
+/* opened panel */
+.pillar-acc-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    padding: .25rem 1.1rem 1.25rem;
+    animation: pillar-acc-in .25s ease;
+}
+.pillar-acc-shot { border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .08); aspect-ratio: 16 / 10; }
+.pillar-acc-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.pillar-acc-text p { margin: 0 0 1rem; color: #5a5050; line-height: 1.65; }
+.pillar-acc-text .pillar-acc-credit { margin: -.25rem 0 1.1rem; font-size: .9rem; color: #83868c; }
+.pillar-acc-credit strong { font-weight: 600; color: #3d3939; }
+.pillar-acc-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pillar-acc-actions .pillar-btn { margin: 0; }
+/* the big screenshot takes over when open, so drop the small one */
+.pillar-acc[open] .pillar-acc-thumb { display: none; }
+@keyframes pillar-acc-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.pillar-projects-note {
+    max-width: 40rem;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: .92rem;
+    color: #83868c;
+}
+
+@media (max-width: 48rem) {
+    .pillar-acc-head { gap: .8rem; padding: .75rem .9rem; }
+    .pillar-acc-thumb { flex-basis: 4.25rem; }
+    .pillar-acc-name { font-size: 1rem; }
+    .pillar-acc-tag { font-size: .85rem; }
+    .pillar-acc-body { grid-template-columns: 1fr; gap: 1rem; padding: .25rem .9rem 1rem; }
+    .pillar-acc-actions .pillar-btn { flex: 1 1 100%; justify-content: center; text-align: center; min-height: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pillar-acc-body { animation: none; }
+}
+
+@media only screen and (max-width: 47.9375rem) {
+    .pillar-page .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+}
