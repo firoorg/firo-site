@@ -6604,7 +6604,7 @@ footer .social-icons a img {
 .pillar-acc-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 .pillar-acc-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pillar-acc-name { font-weight: 700; font-size: 1.1rem; line-height: 1.3; color: #3d3939; transition: color .2s ease; }
-.pillar-acc-tag { font-size: .92rem; line-height: 1.4; color: #83868c; }
+.pillar-acc-tag { font-size: .92rem; line-height: 1.4; color: #6b6666; } /* 5.6:1 on white */
 /* + / - icon */
 .pillar-acc-icon {
     flex: 0 0 2rem;
@@ -6647,7 +6647,7 @@ footer .social-icons a img {
 .pillar-acc-shot { border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .08); aspect-ratio: 16 / 10; }
 .pillar-acc-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .pillar-acc-text p { margin: 0 0 1rem; color: #5a5050; line-height: 1.65; }
-.pillar-acc-text .pillar-acc-credit { margin: -.25rem 0 1.1rem; font-size: .9rem; color: #83868c; }
+.pillar-acc-text .pillar-acc-credit { margin: -.25rem 0 1.1rem; font-size: .9rem; color: #6b6666; }
 .pillar-acc-credit strong { font-weight: 600; color: #3d3939; }
 .pillar-acc-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .pillar-acc-actions .pillar-btn { margin: 0; }
@@ -6660,7 +6660,7 @@ footer .social-icons a img {
     margin: 2rem auto 0;
     text-align: center;
     font-size: .92rem;
-    color: #83868c;
+    color: #6b6666; /* 5.2:1 on the pink tint */
 }
 
 @media (max-width: 48rem) {
@@ -6675,7 +6675,7 @@ footer .social-icons a img {
     .pillar-acc-body { animation: none; }
 }
 
-@media only screen and (max-width: 47.9375rem) {
+@media only screen and (max-width: 61.9375rem) {
     .pillar-page .container {
         padding-left: 1.25rem;
         padding-right: 1.25rem;
