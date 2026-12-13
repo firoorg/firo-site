@@ -84,6 +84,7 @@ The pools below are listed on [MiningPoolStats](https://miningpoolstats.stream/f
 * [Pooly.ca](https://pooly.ca/)
 	* stratum+tcp://pooly.ca:3094
 * [SmoozyPool](https://smoozypool.es/)
+* [HashHaven.eu](https://hashhaven.eu/)
 	* smoozypool.es:4031 (PPLNS)
 
 * For detailed stratum information, please visit the pool's own site.
