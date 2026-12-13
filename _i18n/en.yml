@@ -284,7 +284,7 @@ ecosystem:
   sparknamessummary: "Look up any Spark Name and its profile"
   sparknamestext: "A live directory for Spark Names on Firo mainnet. Look up a name, browse the full registry, see registry stats and upcoming renewals, and view public profiles. Registration and renewals still happen in your wallet: the directory only reads what is on chain."
   firotipsummary: "Tip FIRO to anyone on X and the Forum"
-  firotiptext: "FiroTip is a way to tip someone on X or Firo's Forum. FiroTip holds it until they sign in with X or on the Forum. It is a simpler way to tip a user without their Firo address. The user will then claim it when they sign into their X account or Firo forum account." "
+  firotiptext: "FiroTip is a way to tip someone on X or Firo's Forum. FiroTip holds it until they sign in with X or on the Forum. It is a simpler way to tip a user without their Firo address. The user will then claim it when they sign into their X account or Firo forum account."
   buyfirosummary: "Swap coins from other chains into FIRO and back"
   buyfirotext: "Swap ETH, BTC, USDT and other coins into FIRO, or sell FIRO for them, with no account or sign-up. Coins go straight to the wallet address or Spark Name you enter. It can also bridge FIRO to rsFIRO on Ethereum and back."
   sparksyncsummary: "Check the health of Firo light-wallet servers"
