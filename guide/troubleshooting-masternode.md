@@ -35,7 +35,7 @@ _(This list is non-exhaustive. Your masternode might be facing a problem that is
 
 * Stuck on a block
 
-* IP used when registering masternode is not the same as the IP the masternode is running on
+* IP used when registering masternode is not the same as the IP the masternode is running on. In this case `./firo-cli evoznode status` shows `Local address does not match the address from ProTx`. Set `externalip` in `firo.conf` to the registered IP and port and restart firod, or register the new IP with `protx update_service`. If your host uses different IPs for incoming and outgoing traffic, use the incoming one, not the one shown by a "what is my IP" website
 
 * IPv4/IPv6 interface related problems
 
