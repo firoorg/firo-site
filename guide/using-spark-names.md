@@ -29,7 +29,7 @@ img: ""
 
 **Note:** _You must have sufficient private Firo balance in order to extend the validity._
 
-**WARNING:** Do not extend your Spark Name validity before block 1,329,000 (approximately 22 June 2026). Extensions after this date are safe.
+The years you add are counted from the current expiry date, so you do not lose any remaining time. The total validity cannot be more than 15 years from the current block.
 
 1. In the **Receive tab**, click on the **My Spark Names button.** 
 2. Select a Spark Name you would like to extend and click on the **Extend button.**

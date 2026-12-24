@@ -41,7 +41,7 @@ In the **Transaction tab**, you can double-click on the problematic transaction 
 
 Example: you receive a lot of 0.1 FIRO transactions. Use Coin Control to combine them into 1.0 or 2.0 FIRO before trying to send out a big amount like 100 FIRO.
 
-Example 2: you receive a lot of 3.125 FIRO transactions. Use Coin Control to combine them into 150 FIRO before trying to send out a big amount like 1000 FIRO.
+Example 2: you receive a lot of 4.375 FIRO masternode payouts. Use Coin Control to combine them into 150 FIRO before trying to send out a big amount like 1000 FIRO.
 
 Example 3: you have a lot of small private Spark mints. Use Coin Control to combine them before trying to send out a big amount.
 

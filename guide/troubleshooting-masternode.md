@@ -9,11 +9,11 @@ permalink: /guide/troubleshooting-masternode.html
 
 Masternode quorums form at certain block heights. When reaching such height, a subset of currently enabled masternodes is selected for participation in the quorum. This subset is chosen deterministically, meaning every peer on the network chooses exactly the same subset. A series of messages are then sent between quorum members to generate cryptographic keys. 
 
-Only masternodes that are configured correctly and running at the time of quorum formation can participate in key generation. If the masternode is selected for quorum but is misconfigured, not running or did not participate, it will be penalised. The masternode will gain a PoSe score which is given by `66% x number of Registered masternodes` or `100`, whichever is greater.
+Only masternodes that are configured correctly and running at the time of quorum formation can participate in key generation. If the masternode is selected for quorum but is misconfigured, not running or did not participate, it will be penalised. The maximum PoSe score is the number of registered masternodes or `100`, whichever is greater. Each failure adds 66% of that maximum to the masternode's PoSe score.
 
-The PoSe score decreases by 1 for every block mined. A masternode with a PoSe score of 3000 therefore requires 3000 blocks to be mined before its score is zeroed.
+The PoSe score decreases by 1 for every block mined. A masternode with a PoSe score of 3000 therefore requires 3000 blocks to be mined before its score is zeroed. If the score is still above about a third of the maximum, the next failure will ban the masternode.
 
-Once the PoSe score reaches **more than the total number of masternodes,** it changes status to PoSe Banned and needs to be restarted with `protx update_service` after any problems on the masternode is fixed.
+Once the PoSe score reaches **the maximum,** it changes status to PoSe Banned and needs to be restarted with `protx update_service` after any problems on the masternode is fixed. Reviving a banned masternode resets its score to zero but puts it at the back of the payment queue. Using `protx update_service` on a masternode that is not banned, for example to change its IP address, does not affect its place in the queue.
 
 ## Troubleshooting
 
@@ -35,7 +35,7 @@ _(This list is non-exhaustive. Your masternode might be facing a problem that is
 
 * Stuck on a block
 
-* IP used when registering masternode is not the same as the IP the masternode is running on
+* IP used when registering masternode is not the same as the IP the masternode is running on. In this case `./firo-cli evoznode status` shows `Local address does not match the address from ProTx`. Set `externalip` in `firo.conf` to the registered IP and port and restart firod, or register the new IP with `protx update_service`. If your host uses different IPs for incoming and outgoing traffic, use the incoming one, not the one shown by a "what is my IP" website
 
 * IPv4/IPv6 interface related problems
 

@@ -15,11 +15,13 @@ permalink: /guide/firo-with-tor.html
 
 ## Firo Setup
 
-Firo comes bundled with its own built-in Tor. It can be turned on easily for outbound connections by checking the `"Anonymous communication with Tor"` box in Firo Core or by adding `torsetup=1` to `firo.conf` if you're using firod.
+Firo comes bundled with its own built-in Tor. It can be turned on easily by checking the `"Anonymous communication with Tor"` box in Firo Core or by adding `torsetup=1` to `firo.conf` if you're using firod.
 
-This enables Tor for outbound connections only which means any transaction you sent, will be sent and protected with Tor but your node will still listen and be visible on your regular IP address.
+This routes outbound connections through Tor. Firo also starts a Tor hidden service on port 8168, so your node can accept inbound connections through its own .onion address. You can find this address in the `tor/onion/hostname` file under [Firo's data directory](https://github.com/firoorg/firo/wiki/Default-data-directories).
 
-To enable your node to use Tor for both incoming and outgoing connections, you will need to add the following to your `firo.conf`:
+**Note:** By default your node will still also listen on your regular IP address, so it can be visible there.
+
+This built-in address is not listed in `getnetworkinfo`. If you also want Firo to register an onion address through Tor's control port and list it there, add the following to your `firo.conf` and complete the additional setup below:
 
 ```
 torsetup=1
