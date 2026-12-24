@@ -85,6 +85,9 @@ The pools below are listed on [MiningPoolStats](https://miningpoolstats.stream/f
 	* stratum+tcp://pooly.ca:3094
 * [SmoozyPool](https://smoozypool.es/)
 	* smoozypool.es:4031 (PPLNS)
+* [Oreforge](https://firo.oreforge.org/)
+    * mine.oreforge.org:3336 (TCP) (Low end hardware)
+	* mine.oreforge.org:5558 (TCP) (Mid range hardware)
 
 * For detailed stratum information, please visit the pool's own site.
 
