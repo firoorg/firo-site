@@ -1,107 +1,55 @@
 ---
 layout: guide
-title: "Firo Vulnerability Bounty Program"
-summary: 
+title: "Reporting a Vulnerability in Firo"
+summary: "Firo has discontinued its public vulnerability bounty program. We continue to welcome responsible disclosure of security vulnerabilities."
 tags: [guide]
 author: "Firo Team"
 permalink: /guide/bounty-program.html
 ---
 
-Firo runs an ongoing vulnerability bounty program to encourage the developer and security research community to review our code and responsibly disclose issues. This page sets out the program's scope, submission requirements, and how rewards are determined.
+Over the years, independent security researchers have made valuable contributions to Firo, and we are grateful to everyone who has helped us identify and address vulnerabilities.
 
-## Scope
+AI-assisted security research has changed considerably in recent years. We have incorporated advanced AI tools into our own security review process and recognise their value in identifying potential vulnerabilities.
 
-The program covers vulnerabilities reproduced against the `master` branch of [firoorg/firo](https://github.com/firoorg/firo). Reports reproduced only against older releases, forks, or third-party software are not eligible.
+However, we have also seen a substantial increase in automated submissions that have undergone little independent verification. These frequently contain false positives or overstate the severity of genuine issues. Many valid findings also overlap with those identified through our own internal reviews.
 
-**Out of scope:**
+Investigating these submissions requires significant developer time. Given the increasing overlap with our internal security work, we believe these resources are better directed towards proactive security reviews, testing and remediation.
 
-- Website vulnerabilities (firo.org and other Firo-operated sites)
-- Attacks requiring more than 50% of network hashing power
-- Theoretical or speculative vulnerabilities without a working proof-of-concept
-- Reports referencing code that does not exist in the master branch
-- Generic findings from automated scanners or LLM output without project-specific analysis
-- Re-reports of previously known issues already disclosed in commits, release notes, audit reports, or prior bounty submissions
-- Masternode, ChainLocks, or LLMQ vulnerabilities for which [Dash Core](https://github.com/dashpay/dash) publicly published a fix or mitigation for the same underlying defect before the report was submitted, even if Firo has not yet incorporated it
-- Bugs in third-party dependencies that are not triggered or exploited through Firo's own code paths
-- Social engineering, physical attacks, or attacks on third-party infrastructure
+We continue to welcome original, independently verified research, including research conducted with the assistance of AI tools.
 
-## Severity tiers
+**Researchers should submit reports without any expectation of payment.** In exceptional circumstances, Firo may choose to reward particularly valuable contributions. The decision to offer a reward and its amount remain entirely at the discretion of the Firo team.
 
-Vulnerabilities are classified into three categories. If there is a dispute over the severity of a vulnerability, the Firo core team's assessment is definitive.
+## How to report a vulnerability
 
-For bounty purposes, eligible masternode-related vulnerabilities, including ChainLocks and LLMQ issues, are capped at the Minor tier (up to 1,000 USD in FIRO equivalent), regardless of how they would be rated under the general severity definitions.
+Send your report by **PGP-encrypted email** to **reuben@firo.org** using [Reuben Yap’s public key](https://github.com/firoorg/firo/blob/master/reuben.asc).
 
-### Critical: 5,000 up to 10,000 USD (in FIRO equivalent)
+The key fingerprint is `0186 454D 63E8 3D85 EF91 DE4E 1290 A1D0 FA7E E109`.
 
-A critical vulnerability is such that impacts the Firo network as a whole, has potential to break the entire Firo network, completely removes the anonymity of Lelantus, results in the loss of Firo, or is on a scale of great catastrophe.
+Please keep the details private and coordinate publication with us so we have time to investigate and protect users. Do not post details in GitHub issues, pull requests, public discussions or social media.
 
-Example: A vulnerability that allows forged Lelantus spends to inflate coin supply.
+## What to include
 
-### Major: 1,000 up to 5,000 USD (in FIRO equivalent)
+Please reproduce the issue on the `master` branch of [firoorg/firo](https://github.com/firoorg/firo). A short report is enough if it covers these points.
 
-A major vulnerability is such that it impacts individual nodes, routers, wallets, reduces the anonymity of Lelantus significantly (timing attacks excluded) or must be carefully exploited.
+- The exact commit hash, affected file paths and line numbers.
+- A working proof of concept, such as a test, a script or steps we can follow to reproduce what you observed.
+- What you expected to happen and what actually happened.
+- Your assessment of who is affected, under what conditions and how the affected code leads to that impact.
 
-Example: The paper [Burning Zerocoins for Fun and Profit](https://www.chaac.tf.fau.de/files/2018/04/attack-cryptocur.pdf). 
+Please run the test yourself and explain what it demonstrates. If you believe the consequences could be more serious than what you observed, explain why. You don’t need to assign a severity rating.
 
-### Minor: 100 up to 1,000 USD (in FIRO equivalent)
+If you used AI tools at any stage, including writing the report, please tell us which tools you used and how. Verify every claim and code reference yourself before submitting.
 
-A minor vulnerability is one that has low impact or cannot be exploited easily.
+## Scope and review
 
-If there is a dispute over the severity of a vulnerability, the Firo's team’s assessment will be definitive.
+We prioritise new findings based on their demonstrated impact on Firo users and the network. If you’ve verified an issue and can’t find a public reference to it, please report it. We don’t expect you to know what we’ve found privately.
 
-All bounties are paid in FIRO based on the prevailing USD rate as determined by Coingecko's average price at the time the patch is released.
+Please limit yourself to three open reports at a time. We may close duplicate, speculative or unverified reports, including raw scanner or AI output, without an individual reply.
 
-## Submission requirements
+### Out of scope
 
-To be eligible for review, every submission must include:
-
-- The exact commit hash of `master` against which the vulnerability was reproduced
-- Specific file paths and line numbers for every claim about the codebase
-- A working proof-of-concept — test code, transaction data, scripts, or step-by-step reproduction that an engineer can run. Pseudocode or prose descriptions of what *would* happen do not constitute a PoC.
-- A clear statement of observed behaviour versus expected behaviour
-- The submitter's own analysis of impact, tied to specific code paths — not generic CVSS or scanner output
-
-Submissions that do not meet these requirements will be rejected without further engagement.
-
-## Code grounding
-
-All claims about Firo's codebase must reference code that exists in the master branch at the cited commit. Submissions that cite non-existent files, functions, or line numbers, or that describe code behaviour inconsistent with the actual repository, will be rejected as invalid. Repeated submissions of this type will result in a ban from the program.
-
-## Use of AI tools
-
-Firo recognises that researchers may use AI or LLM tools as part of their work, and we do not prohibit their use. However:
-
-- If any part of your submission — research, code analysis, PoC, or drafting — was generated or assisted by an AI tool, you must disclose this in your report, including which tool or tools were used and for what purpose.
-- Submitters remain fully responsible for verifying every claim and code reference in their report before submission.
-- AI-assisted submissions are eligible for bounties on the same terms as any other report, provided they meet the submission requirements above.
-- Undisclosed use of AI tools, where evident, will be treated as material misrepresentation and may result in forfeiture of any bounty and a ban from the program.
-
-## Severity claims
-
-Severity claims must be supported by a concrete, demonstrated impact path. The Firo team's severity assessment is definitive. Deliberately overstated severity — for example, claiming "critical" or "remote code execution" for issues with no such impact path — will be treated as a quality failure and will count toward repeat-offender penalties.
-
-## Submitter conduct and penalties
-
-Firo maintains an internal record of submission quality per submitter, identified by email, PGP key, GitHub handle, and/or payout address. The following consequences apply on an escalating basis:
-
-- **First invalid submission** (hallucinated references, missing PoC, or overstated severity): warning issued; future submissions from the same identity reviewed at lowest priority.
-- **Second invalid submission**: 12-month ban from the program.
-- **Undisclosed AI-generated content, fabricated PoCs, or mass-submission patterns**: immediate and permanent ban.
-
-Bans apply to all identities the submitter is known to use. Attempts to evade a ban by submitting under a new identity will extend the ban permanently.
-
-Submitters may have no more than three open submissions under review at any time. Submitters with prior invalid submissions may be rate-limited to one open submission until report quality improves.
-
-Firo is not obliged to engage in correspondence about rejected submissions beyond an initial response.
-
-## Disclosure
-
-Vulnerability reports are to follow [HackerOne's Disclosure Guidelines](https://www.hackerone.com/disclosure-guidelines). Failure to follow these guidelines and the rules above may result in the bounty not being honoured.
-
-## How to submit
-
-Submissions are accepted only via PGP-encrypted email to **reuben@firo.org**.
-
-PGP fingerprint: [`0186454D63E83D85EF91DE4E1290A1D0FA7EE109`](https://github.com/firoorg/firo/blob/master/reuben.asc)
-
-Reports for major and critical vulnerabilities **must** be PGP-encrypted. Reports submitted via other channels — issue trackers, social media, Telegram, web contact forms, etc. — will be ignored.
+- Issues confined to older releases, forks, websites or third-party software, including dependency bugs that Firo’s code cannot trigger.
+- Issues already reported to us or documented in commits, release notes or audit reports.
+- Masternode, ChainLocks or LLMQ issues for which [Dash Core](https://github.com/dashpay/dash) had already published a fix or mitigation for the same underlying issue before submission.
+- Attacks requiring more than half the network’s hashing power.
+- Social engineering, physical attacks and attacks on third-party infrastructure.
