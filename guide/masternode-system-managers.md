@@ -99,9 +99,9 @@ Copy and paste the following into the editor. Make sure to modify the paths to s
 
 ```
 check process firod matching "firod"
-        start program = "/home/USERNAME/firo-0.14.1/bin/firod -daemon -datadir=/home/USERNAME/.firo/"
+        start program = "/home/USERNAME/firo-{{ site.data.downloads.firo_new_commit }}/bin/firod -daemon -datadir=/home/USERNAME/.firo/"
                 as uid USERNAME and gid USERNAME
-        stop program = "/home/user/firo-0.14.1/bin/firo-cli stop"
+        stop program = "/home/USERNAME/firo-{{ site.data.downloads.firo_new_commit }}/bin/firo-cli stop"
                 as uid USERNAME and gid USERNAME
         if failed host 127.0.0.1 port 8168 type TCP for 2 cycles then restart
 ```

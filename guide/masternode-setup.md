@@ -134,7 +134,7 @@ In Debug Console, enter `bls generate`. The output will be similar to this:
 ```
     
 
-**secret**: This is your operatorKey (for protx) and also the znodeblsprivkey for use in Step 6. **Do not lose this key. If you do, you will need to re-create your masternode from scratch.**
+**secret**: This is your operatorKey (for protx) and also the znodeblsprivkey for use in Step 6. **Back this key up.** If you lose it, you do not need a new collateral or a new registration: generate a new pair with `bls generate`, then see [Replacing a lost operator key](#replacing-a-lost-operator-key).
 
 **public**: This is your operatorPubKey (for masternode registration transaction) 
 
@@ -412,6 +412,22 @@ Once the transaction is mined, the nodes you just registered should appear in th
 "state": "READY", 
 "status": "Ready
 ```
+
+### Replacing a lost operator key
+
+_This must be done **on your local wallet**, which must hold the owner key used at registration._
+
+1. Run `bls generate` and store the new `secret` and `public` values safely.
+2. Unlock your wallet, then register the new public key. Enter `""` for the voting address to leave it unchanged. The payout address is required, so enter your current one if you do not want to change it:
+
+```
+protx update_registrar proTxHash newOperatorPubKey "" payoutAddress feeSourceAddress
+```
+
+{:start="3"}
+3. Once that transaction is mined, the masternode is put into the **POSE_BANNED** state and its IP address is cleared. This is expected, but the masternode goes to the back of the payment queue when it is revived.
+4. On the VPS, set `znodeblsprivkey` in `firo.conf` to the new `secret` and restart firod.
+5. Follow [Unbanning your masternode](#unbanning-your-masternode) below, using the new `secret` as `operatorKey`.
 
 ### Unbanning your masternode
 
